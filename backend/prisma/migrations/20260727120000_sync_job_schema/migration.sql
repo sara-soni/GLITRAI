@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "public"."Job" ALTER COLUMN "imagePath" DROP NOT NULL;
+
+-- AlterTable
+ALTER TABLE "public"."Job" ADD COLUMN IF NOT EXISTS "error" TEXT;
+
+-- AlterTable
+ALTER TABLE "public"."Job" ADD COLUMN IF NOT EXISTS "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

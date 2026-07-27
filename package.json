@@ -1,0 +1,13 @@
+{
+  "name": "mini-content-engine",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix frontend && node scripts/copy-frontend.mjs",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "start": "npm run start --prefix backend",
+    "db:migrate": "npm run db:migrate --prefix backend",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  }
+}

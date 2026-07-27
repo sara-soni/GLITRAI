@@ -1,0 +1,100 @@
+{
+  "1": {
+    "inputs": {
+      "image": "product_reference_salad_bowl.jpg",
+      "upload": "image"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "1. Product Reference Image"
+    }
+  },
+  "2": {
+    "inputs": {
+      "text": "Award-winning commercial lifestyle photography of a handpainted mango wood salad bowl filled with fresh summer greens, cherry tomatoes, and microgreens. Styled on a rustic sunlit wooden dining table, soft warm ambient lighting, shallow depth of field, 8k resolution, crisp studio detail.",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "2. Positive Prompt (LLM Synthetic Creative Prompt)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "blurry, oversaturated, low quality, distorted shapes, noise, bad lighting, watermark, text, out of frame",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "3. Negative Prompt"
+    }
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "v1-5-pruned-emaonly.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "4. Load Checkpoint Model"
+    }
+  },
+  "5": {
+    "inputs": {
+      "pixels": ["1", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "5. VAE Encode (Reference Image -> Latent)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "seed": 4289124,
+      "steps": 25,
+      "cfg": 7.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "karras",
+      "denoise": 0.65,
+      "model": ["4", 0],
+      "positive": ["2", 0],
+      "negative": ["3", 0],
+      "latent_image": ["5", 0]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "6. KSampler (Img2Img Denoising)"
+    }
+  },
+  "7": {
+    "inputs": {
+      "samples": ["6", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "7. VAE Decode (Latent -> Image)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "upscale_method": "bicubic",
+      "scale_by": 2.0,
+      "image": ["7", 0]
+    },
+    "class_type": "UpscaleImageBy",
+    "_meta": {
+      "title": "8. Upscaler Node (2x Resolution Enhancer)"
+    }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "GlitrAI_Product_Creative",
+      "images": ["8", 0]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "9. Save Output Creative"
+    }
+  }
+}
